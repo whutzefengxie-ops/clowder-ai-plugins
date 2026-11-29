@@ -5,7 +5,7 @@ on:
 permissions:
   contents: read
 env:
-  SOURCE_SHA: f49d90e4263d56ce3d2aa2fdef91a9d0b1242281
+  SOURCE_SHA: f3753948a742147b9ea12ec25b7c5a8f17365bf6
   ARTIFACT_NODE_VERSION: '24.18.0'
   ARTIFACT_NPM_VERSION: '11.16.0'
   ARTIFACT_ZLIB_VERSION: '1.3.1-e00f703'
@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: zts212653/clowder-ai-plugins
+          repository: whutzefengxie-ops/clowder-ai-plugins
           ref: ${{ env.SOURCE_SHA }}
           persist-credentials: false
       - name: Verify immutable source checkout
@@ -40,7 +40,7 @@ jobs:
           pnpm --filter @clowder-ai/genoffice-docx build:renderer
           pnpm --filter @clowder-ai/genoffice-docx prepack
           git diff --exit-code -- packages/genoffice-docx/plugin.yaml
-      - name: Pack and verify the four-format artifact against the upstream catalog
+      - name: Measure the corrected four-format package before updating its catalog digest
         run: |
           set -eu
           artifact_dir="$RUNNER_TEMP/genoffice-candidate"
@@ -65,13 +65,10 @@ jobs:
           const bytes = readFileSync(join(dir, pack.filename));
           const sha512 = 'sha512-' + createHash('sha512').update(bytes).digest('base64');
           const sha1 = createHash('sha1').update(bytes).digest('hex');
-          assert.equal(sha512, artifact.integrity);
-          assert.equal(sha1, artifact.shasum);
-          assert.equal(sha1, '942bc8848e98db97477dc189cd816de6391831e5');
-          assert.equal(sha512, 'sha512-97L+gYkjav/7fwH+2/piPRp+Vk+7+KmipE2SXMpACEMPbN3kbK5Hun1LMNKPT29JdcsUUR7a6ZAgYJpgJ35+Dg==');
           const viewer = manifest.contributions.find(row => row.type === 'content-preview-provider');
           const formats = viewer.formats.map(row => row.extension).sort();
           assert.deepEqual(formats, ['docx','pdf','pptx','xlsx']);
+          assert.equal(viewer.surface.integrity,'sha256-6StHKSyjlalzHbFrM+7O7pp0Xq7aIaoVSq0WKd105Vk=');
           const noticePackages = sbom.packages.slice(1).map(row => row.name);
           assert.equal(noticePackages.length, 43);
           const sha256 = createHash('sha256').update(bytes).digest('hex');
@@ -86,7 +83,7 @@ jobs:
           NODE
       - uses: actions/upload-artifact@v4
         with:
-          name: genoffice-259-candidate-f49d90e
+          name: genoffice-259-candidate-f375394
           path: ${{ runner.temp }}/genoffice-candidate/
           if-no-files-found: error
           compression-level: 0
