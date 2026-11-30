@@ -3,12 +3,14 @@ import test from 'node:test';
 import plugin from '../src/index.js';
 
 test('retention forwards only the current owner request and its original bytes', async () => {
-  const calls: (string | undefined)[] = [];
+  const calls: [string | undefined, number | undefined][] = [];
+  let configuredDays: number | undefined;
   const active = plugin.create().start({
     pluginInstanceId: 'fixture',
+    config: { async get() { return configuredDays; } },
     worktreeRetention: {
-      async request(body?: string) {
-        calls.push(body);
+      async request(body, days) {
+        calls.push([body, days]);
         return { items: [] };
       },
     },
@@ -36,6 +38,7 @@ test('retention forwards only the current owner request and its original bytes',
     400,
   );
   const raw = '{"action":"restore","id":"id"}';
+  configuredDays = 10;
   assert.equal(
     (
       await handle(
@@ -61,7 +64,9 @@ test('retention forwards only the current owner request and its original bytes',
     ).status,
     403,
   );
-  assert.deepEqual(calls, [undefined, raw]);
+  configuredDays = 6;
+  assert.equal((await handle({ request: { method: 'GET' } }, undefined, owner)).status, 400);
+  assert.deepEqual(calls, [[undefined, 7], [raw, 10]]);
   const old = plugin.create().start({ pluginInstanceId: 'fixture' }).actions[
     'storage-governance.retention'
   ];

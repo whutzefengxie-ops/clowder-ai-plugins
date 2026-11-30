@@ -18,11 +18,12 @@ type ReadState =
 
 interface Host {
   pluginInstanceId: string;
+  config?: { get(key: string): Promise<unknown> };
   storage?: {
     get(key: string): Promise<{ revision: number; value: unknown } | undefined>;
     compareAndSet(key: string, expected: number | null, value: unknown): Promise<{ applied: boolean }>;
   };
-  worktreeRetention?: { request(rawBody?: string): Promise<object> };
+  worktreeRetention?: { request(rawBody?: string, quarantineDays?: number): Promise<object> };
   conversationStorage?: {
     startRead(): Promise<Sources>;
     beginRead?(): Promise<void>;
@@ -199,9 +200,14 @@ export default {
               if (owner.operation !== (method === 'GET' ? 'read' : 'write')) return json(403, { error: 'owner-required' });
               await owner.assertCurrent();
               if (!host.worktreeRetention) return json(200, { state: 'unavailable' });
-              if (method === 'GET') return json(200, await host.worktreeRetention.request());
-              if (!(rawBody instanceof Uint8Array)) return json(400, { error: 'original-request-required' });
-              return json(200, await host.worktreeRetention.request(Buffer.from(rawBody).toString('utf8')));
+              if (method === 'POST' && !(rawBody instanceof Uint8Array))
+                return json(400, { error: 'original-request-required' });
+              const days = (await host.config?.get('worktreeQuarantineDays')) ?? 7;
+              if (typeof days !== 'number' || !Number.isInteger(days) || days < 7 || days > 90)
+                return json(400, { error: 'invalid-retention-period' });
+              await owner.assertCurrent();
+              const body = rawBody instanceof Uint8Array && method === 'POST' ? Buffer.from(rawBody).toString('utf8') : undefined;
+              return json(200, await host.worktreeRetention.request(body, days));
             },
             'storage-governance.scan': action,
             'storage-governance.panel': panel,
