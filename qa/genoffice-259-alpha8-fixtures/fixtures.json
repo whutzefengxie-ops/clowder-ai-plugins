@@ -1,0 +1,408 @@
+{
+  "source": "https://github.com/zts212653/clowder-ai-plugins/pull/259#pullrequestreview-6106120696",
+  "provenance": "Recreated from the four documented cases and the visible-only control; 06 is a separate contrast fixture. These are newly generated files.",
+  "fixtures": [
+    {
+      "file": "01-mixed-visibility.xlsx",
+      "sha256": "08cbe397691ca74b870da9e9eddae239f19302ea20156780e98809837863bf06",
+      "bytes": 6548,
+      "sheets": [
+        {
+          "name": "概览",
+          "state": "visible",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "内部成本",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "底稿",
+          "state": "veryHidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "明细",
+          "state": "visible",
+          "rows": 1,
+          "columns": 1
+        }
+      ],
+      "expectedPreviewSheets": [
+        "概览",
+        "明细"
+      ],
+      "expectedWorkbookTruncationNotice": false
+    },
+    {
+      "file": "02-hidden-between.xlsx",
+      "sha256": "16f507a1148351b497635d2f58e259c0f6af37bad67cb6fb0689cdaac955ff3b",
+      "bytes": 302734,
+      "sheets": [
+        {
+          "name": "汇总",
+          "state": "visible",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "原始数据1",
+          "state": "hidden",
+          "rows": 200,
+          "columns": 100
+        },
+        {
+          "name": "原始数据2",
+          "state": "hidden",
+          "rows": 200,
+          "columns": 100
+        },
+        {
+          "name": "原始数据3",
+          "state": "hidden",
+          "rows": 200,
+          "columns": 100
+        },
+        {
+          "name": "原始数据4",
+          "state": "hidden",
+          "rows": 200,
+          "columns": 100
+        },
+        {
+          "name": "明细",
+          "state": "visible",
+          "rows": 200,
+          "columns": 3
+        }
+      ],
+      "expectedPreviewSheets": [
+        "汇总",
+        "明细"
+      ],
+      "expectedWorkbookTruncationNotice": false
+    },
+    {
+      "file": "03-visible-only-control.xlsx",
+      "sha256": "50c1d2034b120aa8b63d4b4f29051b531f62899c26e736b44833929019f00ce4",
+      "bytes": 8553,
+      "sheets": [
+        {
+          "name": "汇总",
+          "state": "visible",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "明细",
+          "state": "visible",
+          "rows": 200,
+          "columns": 3
+        }
+      ],
+      "expectedPreviewSheets": [
+        "汇总",
+        "明细"
+      ],
+      "expectedWorkbookTruncationNotice": false
+    },
+    {
+      "file": "04-hidden-before-summary.xlsx",
+      "sha256": "71a537d55cd70d08926b54c4396ef5e38c66a9ec58d5990f8bde84eed630f463",
+      "bytes": 299237,
+      "sheets": [
+        {
+          "name": "原始数据1",
+          "state": "hidden",
+          "rows": 200,
+          "columns": 100
+        },
+        {
+          "name": "原始数据2",
+          "state": "hidden",
+          "rows": 200,
+          "columns": 100
+        },
+        {
+          "name": "原始数据3",
+          "state": "hidden",
+          "rows": 200,
+          "columns": 100
+        },
+        {
+          "name": "原始数据4",
+          "state": "hidden",
+          "rows": 200,
+          "columns": 100
+        },
+        {
+          "name": "汇总",
+          "state": "visible",
+          "rows": 1,
+          "columns": 1
+        }
+      ],
+      "expectedPreviewSheets": [
+        "汇总"
+      ],
+      "expectedWorkbookTruncationNotice": false
+    },
+    {
+      "file": "05-hidden-sheet-limit.xlsx",
+      "sha256": "0f0c24633785300b0f9f4e40f436d5a607cd3e08f5d930434b39803beb9c57a7",
+      "bytes": 20208,
+      "sheets": [
+        {
+          "name": "隐藏1",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏2",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏3",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏4",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏5",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏6",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏7",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏8",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏9",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏10",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏11",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏12",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏13",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏14",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏15",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏16",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏17",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏18",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏19",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏20",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏21",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏22",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏23",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏24",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏25",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏26",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏27",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏28",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏29",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏30",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏31",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "隐藏32",
+          "state": "hidden",
+          "rows": 1,
+          "columns": 1
+        },
+        {
+          "name": "正文",
+          "state": "visible",
+          "rows": 1,
+          "columns": 1
+        }
+      ],
+      "expectedPreviewSheets": [
+        "正文"
+      ],
+      "expectedWorkbookTruncationNotice": false
+    },
+    {
+      "file": "06-visible-truncation-contrast.xlsx",
+      "sha256": "217b16b49c438fe0756e88bb80168b63d06e5a79f32671c9314d9dedfa2a3f0c",
+      "bytes": 354316,
+      "sheets": [
+        {
+          "name": "报表1",
+          "state": "visible",
+          "rows": 200,
+          "columns": 100
+        },
+        {
+          "name": "报表2",
+          "state": "visible",
+          "rows": 200,
+          "columns": 100
+        },
+        {
+          "name": "报表3",
+          "state": "visible",
+          "rows": 200,
+          "columns": 100
+        },
+        {
+          "name": "报表4",
+          "state": "visible",
+          "rows": 200,
+          "columns": 100
+        },
+        {
+          "name": "报表5",
+          "state": "visible",
+          "rows": 200,
+          "columns": 100
+        }
+      ],
+      "expectedPreviewSheets": [
+        "报表1",
+        "报表2",
+        "报表3",
+        "报表4"
+      ],
+      "expectedWorkbookTruncationNotice": true
+    }
+  ]
+}
