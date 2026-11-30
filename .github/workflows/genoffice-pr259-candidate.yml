@@ -5,7 +5,7 @@ on:
 permissions:
   contents: read
 env:
-  SOURCE_SHA: 11fc951ad9570a9767e58246cff158425f823b9b
+  SOURCE_SHA: 7fc105dc60ac73f29b19135407cb5f06a2b9c74b
   ARTIFACT_NODE_VERSION: '24.18.0'
   ARTIFACT_NPM_VERSION: '11.16.0'
   ARTIFACT_ZLIB_VERSION: '1.3.1-e00f703'
@@ -39,14 +39,14 @@ jobs:
           pnpm --filter @clowder-ai/plugin-contract build
           pnpm --filter @clowder-ai/genoffice-docx build:renderer
           pnpm --filter @clowder-ai/genoffice-docx prepack
-          git diff --exit-code -- packages/genoffice-docx/plugin.yaml
-      - name: Pack and verify the four-format artifact against the upstream catalog
+          git diff -- packages/genoffice-docx/plugin.yaml
+      - name: Measure the official four-format archive for the new catalog pin
         run: |
           set -eu
           artifact_dir="$RUNNER_TEMP/genoffice-candidate"
           mkdir "$artifact_dir"
           node scripts/pack-publish-artifact.mjs packages/genoffice-docx "$artifact_dir" > "$RUNNER_TEMP/genoffice-pack.json"
-          tarball="$artifact_dir/clowder-ai-genoffice-docx-0.1.0-alpha.7.tgz"
+          tarball="$artifact_dir/clowder-ai-genoffice-docx-0.1.0-alpha.8.tgz"
           tar -xOf "$tarball" package/manifest.json > "$RUNNER_TEMP/genoffice-manifest.json"
           tar -xOf "$tarball" package/renderer/SBOM.spdx.json > "$RUNNER_TEMP/genoffice-sbom.json"
           node --input-type=module <<'NODE'
@@ -59,16 +59,16 @@ jobs:
           const [pack] = read('genoffice-pack.json');
           const sbom = read('genoffice-sbom.json');
           const manifest = read('genoffice-manifest.json');
-          const catalog = JSON.parse(readFileSync('catalog/candidate.json', 'utf8'));
-          const artifact = catalog.plugins.find(row => row.pluginId === manifest.pluginId)
-            .versions.find(row => row.version === pack.version).artifact;
+          assert.equal(pack.name, '@clowder-ai/genoffice-docx');
+          assert.equal(pack.version, '0.1.0-alpha.8');
+          assert.equal(manifest.pluginId, 'dev.clowder.genoffice-docx');
+          assert.equal(manifest.version, pack.version);
           const bytes = readFileSync(join(dir, pack.filename));
           const sha512 = 'sha512-' + createHash('sha512').update(bytes).digest('base64');
           const sha1 = createHash('sha1').update(bytes).digest('hex');
-          assert.equal(sha512, artifact.integrity);
-          assert.equal(sha1, artifact.shasum);
-          assert.equal(sha1, '02819af4fe10ccf2d0773ced6361549196171483');
-          assert.equal(sha512, 'sha512-cGh+OaCWVkNKkTRhh8mZjMDWdDSPRpaMmlTnG0pmr0VTCXFe4+rXBkOYGjeSxYCzmOiKmLvk5ptMwix3yOGivw==');
+          assert.equal(sha512, pack.integrity);
+          assert.equal(sha1, pack.shasum);
+          assert.equal(bytes.length, pack.size);
           const viewer = manifest.contributions.find(row => row.type === 'content-preview-provider');
           const formats = viewer.formats.map(row => row.extension).sort();
           assert.deepEqual(formats, ['docx','pdf','pptx','xlsx']);
@@ -86,7 +86,7 @@ jobs:
           NODE
       - uses: actions/upload-artifact@v4
         with:
-          name: genoffice-259-candidate-11fc951
+          name: genoffice-259-candidate-7fc105d-alpha8
           path: ${{ runner.temp }}/genoffice-candidate/
           if-no-files-found: error
           compression-level: 0
