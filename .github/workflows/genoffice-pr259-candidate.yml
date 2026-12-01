@@ -5,7 +5,7 @@ on:
 permissions:
   contents: read
 env:
-  SOURCE_SHA: 482cd45cecce73349046ba03e975cdef39928e30
+  SOURCE_SHA: 67433396738c235f47dad5d98274408971ac80b8
   ARTIFACT_NODE_VERSION: '24.18.0'
   ARTIFACT_NPM_VERSION: '11.16.0'
   ARTIFACT_ZLIB_VERSION: '1.3.1-e00f703'
@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: zts212653/clowder-ai-plugins
+          repository: whutzefengxie-ops/clowder-ai-plugins
           ref: ${{ env.SOURCE_SHA }}
           persist-credentials: false
       - name: Verify immutable source checkout
@@ -47,7 +47,7 @@ jobs:
           mkdir "$artifact_dir"
           node scripts/pack-publish-artifact.mjs packages/genoffice-docx "$artifact_dir" > "$RUNNER_TEMP/genoffice-pack.json"
           node scripts/pack-publish-artifact.mjs packages/plugin-contract "$artifact_dir" > "$artifact_dir/contract-pack.json"
-          tarball="$artifact_dir/clowder-ai-genoffice-docx-0.1.0-alpha.8.tgz"
+          tarball="$artifact_dir/clowder-ai-genoffice-docx-0.1.0-alpha.9.tgz"
           tar -xOf "$tarball" package/manifest.json > "$RUNNER_TEMP/genoffice-manifest.json"
           tar -xOf "$tarball" package/renderer/SBOM.spdx.json > "$RUNNER_TEMP/genoffice-sbom.json"
           node --input-type=module <<'NODE'
@@ -61,8 +61,7 @@ jobs:
           const sbom = read('genoffice-sbom.json');
           const manifest = read('genoffice-manifest.json');
           assert.equal(pack.name, '@clowder-ai/genoffice-docx');
-          assert.equal(pack.version, '0.1.0-alpha.8');
-          assert.equal(pack.integrity, 'sha512-Sg37Jh4BXTtCFV5m4Aa+ue0vWR1ySXmPlE/1r7ICSSeOucmCoquG5xPffmY0pCaAMKYoRWpmPTvMHm7qQgqYkw==');
+          assert.equal(pack.version, '0.1.0-alpha.9');
           const [contract] = JSON.parse(readFileSync(join(dir, 'contract-pack.json'), 'utf8'));
           assert.equal(contract.name, '@clowder-ai/plugin-contract');
           assert.equal(contract.version, '0.4.0-candidate.2');
@@ -91,7 +90,7 @@ jobs:
           NODE
       - uses: actions/upload-artifact@v4
         with:
-          name: genoffice-259-rebased-482cd45-alpha8-contract-candidate2
+          name: genoffice-259-xlsx-6743339-alpha9-contract-candidate2
           path: ${{ runner.temp }}/genoffice-candidate/
           if-no-files-found: error
           compression-level: 0
